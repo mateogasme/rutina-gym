@@ -25,11 +25,18 @@ const SEMANA = [
         "como": "Llevá la barra al pecho. No la lleves detrás de la nuca."
       },
       {
+        "fotos": "hombros-maquina",
+        "nombre": "Press de hombros en máquina",
+        "series": "2 × 8-12",
+        "como": "Apoyá la espalda. Empujá hacia arriba. No arquees la espalda."
+      },
+      {
         "fotos": "d1e3",
         "nombre": "Press de hombros sentado",
         "series": "2 × 8-12",
         "como": "Apoyá la espalda. Empujá hacia arriba. No arquees la espalda.",
-        "casa": "En silla firme"
+        "casa": "En silla firme",
+        "soloEnCasa": true
       },
       {
         "fotos": "d1e4",
@@ -100,10 +107,10 @@ const SEMANA = [
     "titulo": "Torso B",
     "ejercicios": [
       {
-        "fotos": "d3e1",
-        "nombre": "Press inclinado con mancuernas",
-        "series": "3 × 8-12",
-        "como": "Incliná el banco 30 a 45 grados. Empujá hacia arriba."
+        "fotos": "pectoral",
+        "nombre": "Pectoral en máquina",
+        "series": "3 × 10-12",
+        "como": "Apoyá la espalda. Juntá los brazos adelante. Volvé despacio."
       },
       {
         "fotos": "d1e4",
@@ -228,7 +235,7 @@ const MUSCULOS = {
   "Curl femoral sentado": [["isquios"], []],
   "Extensión de cuádriceps": [["cuadriceps"], []],
   "Plancha": [["abdomen"], []],
-  "Press inclinado con mancuernas": [["pecho"], ["hombrosFrente", "triceps"]],
+  "Press de hombros en máquina": [["hombros"], ["triceps"]],
   "Remo con mancuerna a una mano": [["espaldaMedia"], ["dorsales", "biceps", "hombrosAtras"]],
   "Flexiones de brazos": [["pecho"], ["hombrosFrente", "triceps"]],
   "Jalón con agarre neutro": [["dorsales"], ["espaldaMedia", "biceps", "hombrosAtras"]],
