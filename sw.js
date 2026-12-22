@@ -1,10 +1,10 @@
 // Guarda toda la app para usarla sin internet. Al cambiar cualquier archivo, subir VERSION.
-const VERSION = "rutina-4";
+const VERSION = "rutina-5";
 importScripts(`datos.js?${VERSION}`); // SEMANA; con la versión para no recibir una copia vieja
 
 const EJERCICIOS = SEMANA.flatMap((d) => [...(d.ejercicios ?? []), ...(d.extraEnCasa ? [d.extraEnCasa] : [])]);
 const FOTOS = [...new Set(EJERCICIOS.flatMap((e) => [1, 2].map((p) => `fotos/${e.fotos}_${p}.jpg`)))];
-const ARCHIVOS = ["./", "estilo.css", "datos.js", "app.js", "manifest.webmanifest", "iconos/180.png", "iconos/192.png", ...FOTOS];
+const ARCHIVOS = ["./", "estilo.css", "cuerpo.js", "datos.js", "app.js", "manifest.webmanifest", "iconos/180.png", "iconos/192.png", ...FOTOS];
 
 self.addEventListener("install", (e) => {
   self.skipWaiting();

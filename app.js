@@ -24,6 +24,50 @@ const foto = (ej, paso) => `
     <span aria-hidden="true">${paso}</span>
   </span>`;
 
+// Zonas del mapa: nombre para leer y piezas de CUERPO que se pintan en cada vista.
+const ZONAS = {
+  pecho: { nombre: "pecho", frente: ["chest"] },
+  hombros: { nombre: "hombros", frente: ["deltoids"], espalda: ["deltoids"] },
+  hombrosFrente: { nombre: "hombros (adelante)", frente: ["deltoids"] },
+  hombrosAtras: { nombre: "hombros (atrás)", espalda: ["deltoids"] },
+  biceps: { nombre: "bíceps", frente: ["biceps"] },
+  triceps: { nombre: "tríceps", frente: ["triceps"], espalda: ["triceps"] },
+  antebrazos: { nombre: "antebrazos", frente: ["forearm"], espalda: ["forearm"] },
+  espaldaMedia: { nombre: "espalda media", espalda: ["mid-back", "trapezius"] },
+  dorsales: { nombre: "dorsales", espalda: ["lats"] },
+  abdomen: { nombre: "abdomen", frente: ["abs"] },
+  cuadriceps: { nombre: "cuádriceps", frente: ["quadriceps"] },
+  gluteos: { nombre: "glúteos", espalda: ["gluteal"] },
+  isquios: { nombre: "isquios", espalda: ["hamstring"] },
+  gemelos: { nombre: "gemelos", frente: ["calves"], espalda: ["calves"] },
+};
+const PIERNAS = ["cuadriceps", "gluteos", "isquios", "gemelos"];
+
+// El cuerpo gris se define una sola vez y cada mapa lo reutiliza con <use>.
+document.body.insertAdjacentHTML("beforeend", `
+  <svg class="moldes" width="0" height="0" aria-hidden="true"><defs>
+    ${Object.entries(CUERPO).map(([vista, piezas]) => `
+      <g id="${vista}">${Object.entries(piezas).filter(([k]) => k !== "forearm").map(([, d]) => `<path d="${d}"/>`).join("")}</g>
+      <path id="${vista}-antebrazos" d="${piezas.forearm}"/>`).join("")}
+    <clipPath id="sin-trapecio-alto"><rect x="0" y="360" width="1448" height="1088"/></clipPath>
+  </defs></svg>`);
+
+function mapa(ej) {
+  const [principal, tambien] = MUSCULOS[ej.nombre];
+  const piernas = PIERNAS.includes(principal[0]);
+  const pintar = (vista, zonas, clase) => zonas.flatMap((z) => ZONAS[z][vista] ?? []).map((pieza) =>
+    `<path class="${clase}" d="${CUERPO[vista][pieza]}"${pieza === "trapezius" ? ' clip-path="url(#sin-trapecio-alto)"' : ""}/>`).join("");
+  return ["frente", "espalda"].map((vista) => {
+    const x = vista === "frente" ? 0 : 724;
+    const recorte = piernas ? `${x + 212} 590 300 820` : `${x + 110} 120 504 630`;
+    return `<svg class="cuerpo${piernas ? " piernas" : ""}" viewBox="${recorte}" aria-hidden="true">
+      <use href="#${vista}"/>${piernas ? "" : `<use href="#${vista}-antebrazos"/>`}
+      ${pintar(vista, tambien, "tambien")}${pintar(vista, principal, "principal")}</svg>`;
+  }).join("");
+}
+
+const nombres = (zonas) => zonas.map((z) => ZONAS[z].nombre).join(", ");
+
 function verSemana() {
   const hoy = indiceDeHoy();
   const fila = (dia, i) => {
@@ -46,7 +90,8 @@ function verSemana() {
     <h2>Reglas</h2>
     <ol class="tarjeta">${REGLAS.map((r, i) => `<li class="regla"><b>${i + 1}</b><span>${r}</span></li>`).join("")}</ol>
     <h2>Cómo leer</h2>
-    <div class="tarjeta"><p>"3 × 8-12" significa 3 series de 8 a 12 repeticiones. La foto 1 muestra el inicio. La foto 2 muestra el final. Volvé al inicio con control.</p></div>
+    <div class="tarjeta"><p>"3 × 8-12" significa 3 series de 8 a 12 repeticiones. La foto 1 muestra el inicio. La foto 2 muestra el final. Volvé al inicio con control.</p>
+      <p>En el dibujo del cuerpo, el <b class="txt-principal">rojo</b> es lo que más trabaja y el <b class="txt-tambien">naranja claro</b>, lo que también trabaja. Tocalo para agrandarlo.</p></div>
     <h2>Entrenar en casa</h2>
     <div class="tarjeta">
       <p>Activá "En casa" dentro de cada día.</p>
@@ -83,11 +128,14 @@ function verEjercicios(dia, enCasa) {
   const lista = document.getElementById("lista");
   lista.innerHTML = ejercicios.map((ej, i) => `
     <section class="tarjeta ejercicio">
-      <div>
-        <h2>${i + 1}. ${ej.nombre}</h2>
-        <p class="series">${ej.series}</p>
-        <p class="como">${ej.como}</p>
-        ${ej.casa ? `<span class="casa">EN CASA${ej.casa === true ? "" : `: ${ej.casa}`}</span>` : ""}
+      <div class="ficha">
+        <div>
+          <h2>${i + 1}. ${ej.nombre}</h2>
+          <p class="series">${ej.series}</p>
+          <p class="como">${ej.como}</p>
+          ${ej.casa ? `<span class="casa">EN CASA${ej.casa === true ? "" : `: ${ej.casa}`}</span>` : ""}
+        </div>
+        <button type="button" class="mapa" aria-label="Qué trabaja ${ej.nombre}: ${nombres(MUSCULOS[ej.nombre].flat())}">${mapa(ej)}</button>
       </div>
       <button type="button" class="fotos" aria-label="Ampliar fotos de ${ej.nombre}">${foto(ej, 1)}${foto(ej, 2)}</button>
       <label class="peso">Peso <input inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="8" placeholder="anotar"> <span>kg</span></label>
@@ -100,13 +148,20 @@ function verEjercicios(dia, enCasa) {
     peso.value = guardado.leer(clave);
     peso.addEventListener("input", () => guardado.escribir(clave, peso.value.trim()));
     peso.addEventListener("keydown", (e) => { if (e.key === "Enter") peso.blur(); });
-    seccion.querySelector(".fotos").addEventListener("click", () => ampliar(ej));
+    seccion.querySelector(".fotos").addEventListener("click", () => ampliar(ej, "fotos"));
+    seccion.querySelector(".mapa").addEventListener("click", () => ampliar(ej, "mapa"));
   });
 }
 
-function ampliar(ej) {
+function ampliar(ej, que) {
+  const [principal, tambien] = MUSCULOS[ej.nombre];
   document.getElementById("zoom-titulo").textContent = ej.nombre;
-  document.getElementById("zoom-fotos").innerHTML = foto(ej, 1) + foto(ej, 2);
+  document.getElementById("zoom-fotos").innerHTML = que === "fotos" ? foto(ej, 1) + foto(ej, 2) : "";
+  document.getElementById("zoom-mapa").innerHTML = que === "mapa" ? `
+    <div class="mapa">${mapa(ej)}</div>
+    <p class="vistas"><span>Frente</span><span>Atrás</span></p>
+    <p><b class="txt-principal">Lo que más trabaja:</b> ${nombres(principal)}</p>
+    ${tambien.length ? `<p><b class="txt-tambien">También trabaja:</b> ${nombres(tambien)}</p>` : ""}` : "";
   zoom.showModal();
   zoom.scrollTop = 0;
 }

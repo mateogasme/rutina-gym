@@ -1,4 +1,4 @@
-// Contenido de "Rutina gym 4 dias.pdf", con martes y jueves modificados. Fotos: fotos/<fotos>_1.jpg (inicio) y _2.jpg (final).
+// Contenido de "Rutina gym 4 dias.pdf", con martes, jueves y viernes modificados. Fotos: fotos/<fotos>_1.jpg (inicio) y _2.jpg (final).
 const SEMANA = [
   {
     "nombre": "Lunes",
@@ -144,17 +144,10 @@ const SEMANA = [
     "nota": "Después de las pesas: 20 minutos de bici o caminata rápida.",
     "ejercicios": [
       {
-        "fotos": "d4e1",
-        "nombre": "Sentadilla con barra",
-        "series": "3 × 6-10",
-        "como": "Pedí aprobación al profesor. Poné las barras de seguridad. Sin aprobación, hacé goblet."
-      },
-      {
-        "fotos": "d4e2",
-        "nombre": "Hip thrust",
-        "series": "3 × 8-12",
-        "como": "Apoyá la espalda alta en el banco. Subí la cadera. No arquees la cintura.",
-        "casa": "Puente en el piso"
+        "fotos": "d2e3",
+        "nombre": "Prensa de piernas",
+        "series": "3 × 10-12",
+        "como": "No despegues la cadera. No trabes las rodillas."
       },
       {
         "fotos": "d4e3",
@@ -164,16 +157,23 @@ const SEMANA = [
         "casa": true
       },
       {
+        "fotos": "curl-sentado",
+        "nombre": "Curl femoral sentado",
+        "series": "3 × 10-12",
+        "como": "Apoyá la espalda. Llevá los talones hacia abajo y atrás. Volvé despacio.",
+        "casa": "Puente en el piso"
+      },
+      {
         "fotos": "d4e4",
         "nombre": "Extensión de cuádriceps",
         "series": "2 × 10-15",
         "como": "Estirá las piernas. Bajá despacio."
       },
       {
-        "fotos": "d4e5",
-        "nombre": "Elevación de gemelos",
-        "series": "2 × 12-15",
-        "como": "Subí en puntas de pie. Pausá arriba. Bajá despacio.",
+        "fotos": "d2e6",
+        "nombre": "Plancha",
+        "series": "2 × 20-40 seg",
+        "como": "Formá una línea recta. Apretá el abdomen.",
         "casa": true
       },
       {
@@ -198,10 +198,32 @@ const REGLAS = [
   "Hacé 1 o 2 series livianas antes del primer ejercicio.",
   "Hacé solo 2 series por ejercicio las primeras 2 semanas.",
   "Terminá cada serie pudiendo hacer 2 repeticiones más.",
-  "Descansá 90 a 120 segundos. En sentadilla con barra, descansá 3 minutos.",
+  "Descansá 90 a 120 segundos.",
   "Completá el máximo de repeticiones en todas las series. Después subí poco peso.",
   "Mostrale al profesor cada ejercicio nuevo.",
   "Pará si sentís dolor articular o punzante. Avisá al profesor.",
   "No pruebes cargas máximas.",
   "Dormí 8 a 10 horas."
 ];
+
+// Por ejercicio: [lo que más trabaja, lo que también trabaja], según free-exercise-db. Zonas: ver app.js.
+const MUSCULOS = {
+  "Press banca con mancuernas": [["pecho"], ["hombrosFrente", "triceps"]],
+  "Jalón al pecho": [["dorsales"], ["espaldaMedia", "biceps", "hombrosAtras"]],
+  "Press de hombros sentado": [["hombros"], ["triceps"]],
+  "Remo sentado en polea": [["espaldaMedia"], ["dorsales", "biceps", "hombrosAtras"]],
+  "Curl de bíceps con mancuernas": [["biceps"], ["antebrazos"]],
+  "Extensión de tríceps en polea": [["triceps"], []],
+  "Prensa de piernas": [["cuadriceps"], ["gluteos", "isquios", "gemelos"]],
+  "Curl femoral sentado": [["isquios"], []],
+  "Extensión de cuádriceps": [["cuadriceps"], []],
+  "Plancha": [["abdomen"], []],
+  "Press inclinado con mancuernas": [["pecho"], ["hombrosFrente", "triceps"]],
+  "Remo con mancuerna a una mano": [["espaldaMedia"], ["dorsales", "biceps", "hombrosAtras"]],
+  "Flexiones de brazos": [["pecho"], ["hombrosFrente", "triceps"]],
+  "Jalón con agarre neutro": [["dorsales"], ["espaldaMedia", "biceps", "hombrosAtras"]],
+  "Elevaciones laterales": [["hombros"], []],
+  "Face pull": [["hombrosAtras"], ["espaldaMedia"]],
+  "Zancadas (por pierna)": [["cuadriceps"], ["gluteos", "isquios", "gemelos"]],
+  "Dead bug (por lado)": [["abdomen"], []],
+};
