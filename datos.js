@@ -1,15 +1,22 @@
-// Contenido de "Rutina gym 4 dias.pdf", con martes, jueves y viernes modificados. Fotos: fotos/<fotos>_1.jpg (inicio) y _2.jpg (final).
+// Contenido de "Rutina gym 4 dias.pdf", con cambios en los cuatro días. Fotos: fotos/<fotos>_1.jpg (inicio) y _2.jpg (final).
 const SEMANA = [
   {
     "nombre": "Lunes",
     "titulo": "Torso A",
     "ejercicios": [
       {
+        "fotos": "pectoral",
+        "nombre": "Pectoral en máquina",
+        "series": "3 × 10-12",
+        "como": "Apoyá la espalda. Juntá los brazos adelante. Volvé despacio."
+      },
+      {
         "fotos": "d1e1",
         "nombre": "Press banca con mancuernas",
         "series": "3 × 8-12",
         "como": "Apoyá los pies. Empujá hacia arriba. Bajá con control.",
-        "casa": "En el piso"
+        "casa": "En el piso",
+        "soloEnCasa": true
       },
       {
         "fotos": "d1e2",
@@ -42,15 +49,16 @@ const SEMANA = [
         "nombre": "Extensión de tríceps en polea",
         "series": "2 × 10-12",
         "como": "Pegá los codos al cuerpo. Estirá los brazos hacia abajo."
+      },
+      {
+        "fotos": "d3e2",
+        "nombre": "Remo con mancuerna a una mano",
+        "series": "3 × 8-12",
+        "como": "Apoyate en el banco. Llevá la mancuerna hacia la cadera.",
+        "casa": "Apoyado en silla firme",
+        "soloEnCasa": true
       }
-    ],
-    "extraEnCasa": {
-      "fotos": "d3e2",
-      "nombre": "Remo con mancuerna a una mano",
-      "series": "3 × 8-12",
-      "como": "Apoyate en el banco. Llevá la mancuerna hacia la cadera.",
-      "casa": "Apoyado en silla firme"
-    }
+    ]
   },
   {
     "nombre": "Martes",
@@ -104,6 +112,14 @@ const SEMANA = [
         "como": "Mantené la espalda recta. Tirá hacia el abdomen."
       },
       {
+        "fotos": "d3e2",
+        "nombre": "Remo con mancuerna a una mano",
+        "series": "3 × 8-12",
+        "como": "Apoyate en el banco. Llevá la mancuerna hacia la cadera.",
+        "casa": "Apoyado en silla firme",
+        "soloEnCasa": true
+      },
+      {
         "fotos": "d3e3",
         "nombre": "Flexiones de brazos",
         "series": "2 × 6-15",
@@ -129,14 +145,7 @@ const SEMANA = [
         "series": "2 × 12-15",
         "como": "Tirá la soga hacia la cara. Abrí los codos."
       }
-    ],
-    "extraEnCasa": {
-      "fotos": "d3e2",
-      "nombre": "Remo con mancuerna a una mano",
-      "series": "3 × 8-12",
-      "como": "Apoyate en el banco. Llevá la mancuerna hacia la cadera.",
-      "casa": "Apoyado en silla firme"
-    }
+    ]
   },
   {
     "nombre": "Viernes",
@@ -208,6 +217,7 @@ const REGLAS = [
 
 // Por ejercicio: [lo que más trabaja, lo que también trabaja], según free-exercise-db. Zonas: ver app.js.
 const MUSCULOS = {
+  "Pectoral en máquina": [["pecho"], []],
   "Press banca con mancuernas": [["pecho"], ["hombrosFrente", "triceps"]],
   "Jalón al pecho": [["dorsales"], ["espaldaMedia", "biceps", "hombrosAtras"]],
   "Press de hombros sentado": [["hombros"], ["triceps"]],

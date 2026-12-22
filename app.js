@@ -121,9 +121,7 @@ function verDia(dia) {
 }
 
 function verEjercicios(dia, enCasa) {
-  const ejercicios = enCasa
-    ? [...dia.ejercicios.filter((ej) => ej.casa), ...(dia.extraEnCasa ? [dia.extraEnCasa] : [])]
-    : dia.ejercicios;
+  const ejercicios = dia.ejercicios.filter((ej) => (enCasa ? ej.casa : !ej.soloEnCasa));
 
   const lista = document.getElementById("lista");
   lista.innerHTML = ejercicios.map((ej, i) => `
