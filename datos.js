@@ -1,4 +1,4 @@
-// Contenido de "Rutina gym 4 dias.pdf". Fotos: fotos/<fotos>_1.jpg (inicio) y _2.jpg (final).
+// Contenido de "Rutina gym 4 dias.pdf", con el martes modificado. Fotos: fotos/<fotos>_1.jpg (inicio) y _2.jpg (final).
 const SEMANA = [
   {
     "nombre": "Lunes",
@@ -57,37 +57,23 @@ const SEMANA = [
     "titulo": "Piernas A",
     "ejercicios": [
       {
-        "fotos": "d2e1",
-        "nombre": "Sentadilla goblet",
-        "series": "3 × 8-12",
-        "como": "Sostené el peso contra el pecho. Apoyá todo el pie.",
-        "casa": true
-      },
-      {
-        "fotos": "d2e2",
-        "nombre": "Peso muerto rumano",
-        "series": "3 × 8-12",
-        "como": "Flexioná apenas las rodillas. Llevá la cadera atrás. Mantené la espalda recta.",
-        "casa": true
-      },
-      {
         "fotos": "d2e3",
         "nombre": "Prensa de piernas",
-        "series": "2 × 10-12",
+        "series": "3 × 10-12",
         "como": "No despegues la cadera. No trabes las rodillas."
       },
       {
-        "fotos": "d2e4",
-        "nombre": "Curl femoral",
-        "series": "2 × 10-12",
-        "como": "Flexioná las rodillas. No levantes la cadera."
+        "fotos": "curl-sentado",
+        "nombre": "Curl femoral sentado",
+        "series": "3 × 10-12",
+        "como": "Apoyá la espalda. Llevá los talones hacia abajo y atrás. Volvé despacio.",
+        "casa": "Puente en el piso"
       },
       {
-        "fotos": "d2e5",
-        "nombre": "Elevación de gemelos",
-        "series": "2 × 12-15",
-        "como": "Subí en puntas de pie. Pausá arriba. Bajá despacio.",
-        "casa": true
+        "fotos": "d4e4",
+        "nombre": "Extensión de cuádriceps",
+        "series": "2 × 10-15",
+        "como": "Estirá las piernas. Bajá despacio."
       },
       {
         "fotos": "d2e6",
