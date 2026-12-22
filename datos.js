@@ -1,4 +1,4 @@
-// Contenido de "Rutina gym 4 dias.pdf", con el martes modificado. Fotos: fotos/<fotos>_1.jpg (inicio) y _2.jpg (final).
+// Contenido de "Rutina gym 4 dias.pdf", con martes y jueves modificados. Fotos: fotos/<fotos>_1.jpg (inicio) y _2.jpg (final).
 const SEMANA = [
   {
     "nombre": "Lunes",
@@ -98,11 +98,10 @@ const SEMANA = [
         "como": "Incliná el banco 30 a 45 grados. Empujá hacia arriba."
       },
       {
-        "fotos": "d3e2",
-        "nombre": "Remo con mancuerna a una mano",
-        "series": "3 × 8-12",
-        "como": "Apoyate en el banco. Llevá la mancuerna hacia la cadera.",
-        "casa": "Apoyado en silla firme"
+        "fotos": "d1e4",
+        "nombre": "Remo sentado en polea",
+        "series": "3 × 10-12",
+        "como": "Mantené la espalda recta. Tirá hacia el abdomen."
       },
       {
         "fotos": "d3e3",
@@ -130,7 +129,14 @@ const SEMANA = [
         "series": "2 × 12-15",
         "como": "Tirá la soga hacia la cara. Abrí los codos."
       }
-    ]
+    ],
+    "extraEnCasa": {
+      "fotos": "d3e2",
+      "nombre": "Remo con mancuerna a una mano",
+      "series": "3 × 8-12",
+      "como": "Apoyate en el banco. Llevá la mancuerna hacia la cadera.",
+      "casa": "Apoyado en silla firme"
+    }
   },
   {
     "nombre": "Viernes",

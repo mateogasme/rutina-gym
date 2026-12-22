@@ -1,5 +1,5 @@
 // Guarda toda la app para usarla sin internet. Al cambiar cualquier archivo, subir VERSION.
-const VERSION = "rutina-2";
+const VERSION = "rutina-3";
 importScripts(`datos.js?${VERSION}`); // SEMANA; con la versión para no recibir una copia vieja
 
 const EJERCICIOS = SEMANA.flatMap((d) => [...(d.ejercicios ?? []), ...(d.extraEnCasa ? [d.extraEnCasa] : [])]);
