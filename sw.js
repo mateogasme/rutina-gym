@@ -1,5 +1,5 @@
 // Guarda toda la app para usarla sin internet. Al cambiar cualquier archivo, subir VERSION.
-const VERSION = "rutina-3";
+const VERSION = "rutina-4";
 importScripts(`datos.js?${VERSION}`); // SEMANA; con la versión para no recibir una copia vieja
 
 const EJERCICIOS = SEMANA.flatMap((d) => [...(d.ejercicios ?? []), ...(d.extraEnCasa ? [d.extraEnCasa] : [])]);
@@ -19,8 +19,21 @@ self.addEventListener("activate", (e) => {
   })());
 });
 
+// Responde con lo guardado. Las fotos no cambian; el resto además se renueva en segundo plano y se ve
+// en la próxima apertura. Sin eso, si GitHub Pages entrega un archivo viejo durante la instalación
+// (pasa en los segundos posteriores a publicar), la app se quedaría con ese archivo.
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
-  const clave = e.request.mode === "navigate" ? "./" : e.request;
-  e.respondWith(caches.match(clave, { ignoreSearch: true }).then((r) => r ?? fetch(e.request)));
+  const url = e.request.mode === "navigate" ? new URL("./", self.location).href : e.request.url;
+  const fija = /\/(fotos|iconos)\//.test(url);
+
+  const guardada = caches.open(VERSION).then((c) => c.match(url, { ignoreSearch: true }));
+  const nueva = guardada.then(async (g) => {
+    if (g && fija) return g;
+    const r = await fetch(url, { cache: "no-cache" });
+    if (r.ok) await (await caches.open(VERSION)).put(url, r.clone());
+    return r;
+  });
+  e.waitUntil(nueva.catch(() => {}));
+  e.respondWith(guardada.then((g) => g ?? nueva));
 });
